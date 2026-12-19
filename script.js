@@ -1,0 +1,188 @@
+
+// 1. Store tickets as JavaScript objects
+
+
+let tickets = JSON.parse(
+    localStorage.getItem("supportDeskTickets")
+) || [
+    {
+        customer: "Rahul Kumar",
+        issue: "Order not delivered",
+        status: "Open",
+        priority: "High"
+    },
+    {
+        customer: "Priya Sharma",
+        issue: "Refund request",
+        status: "Resolved",
+        priority: "Medium"
+    },
+    {
+        customer: "Arun Kumar",
+        issue: "Damaged product",
+        status: "Open",
+        priority: "High"
+    },
+    {
+        customer: "Mohamed",
+        issue: "Payment Failed",
+        status: "In Progress",
+        priority: "High"
+    },
+    {
+        customer: "Mohamed",
+        issue: "Login not working",
+        status: "Open",
+        priority: "Medium"
+    },
+    {
+        customer: "Priya",
+        issue: "Unable to reset password",
+        status: "Open",
+        priority: "Low"
+    }
+];
+
+// Save tickets in browser storage
+function saveTickets() {
+    localStorage.setItem(
+        "supportDeskTickets",
+        JSON.stringify(tickets)
+    );
+}
+
+// 2. Find HTML elements
+const ticketForm = document.getElementById("ticketForm");
+const customerName = document.getElementById("customerName");
+const issue = document.getElementById("issue");
+const recentTickets = document.getElementById("recentTickets");
+const searchInput = document.getElementById("searchInput");
+const priorityFilter = document.getElementById("priorityFilter");
+
+// 3. Display all tickets
+function displayTickets() {
+
+    recentTickets.innerHTML = "";
+
+    const searchText = searchInput.value.toLowerCase();
+    const selectedPriority = priorityFilter.value;
+
+    tickets.forEach(function(ticket, index) {
+
+        const ticketText = ticket.customer + " " + ticket.issue;
+
+       if (
+    !ticketText.toLowerCase().includes(searchText) ||
+    (selectedPriority !== "All" && ticket.priority !== selectedPriority)
+) {
+    return;
+}
+        const card = document.createElement("div");
+        card.className = "ticket-card";
+
+        const details = document.createElement("p");
+        details.textContent = ticket.issue + " - " + ticket.customer;
+
+        const status = document.createElement("select");
+
+        const statuses = ["Open", "In Progress", "Resolved"];
+
+        statuses.forEach(function(item) {
+            const option = document.createElement("option");
+            option.value = item;
+            option.textContent = item;
+            status.appendChild(option);
+        });
+
+        status.value = ticket.status;
+
+const priority = document.createElement("select");
+
+const priorities = ["Low", "Medium", "High"];
+
+priorities.forEach(function(item) {
+    const option = document.createElement("option");
+
+    option.value = item;
+    option.textContent = item;
+
+    priority.appendChild(option);
+});
+
+priority.value = ticket.priority;
+
+priority.addEventListener("change", function() {
+    tickets[index].priority = priority.value;
+saveTickets();
+});
+
+
+        // Update ticket status when dropdown changes
+        status.addEventListener("change", function() {
+            tickets[index].status = status.value;
+saveTickets();
+updateStatistics();
+        });
+
+       card.appendChild(details);
+card.appendChild(status);
+card.appendChild(priority);
+
+        recentTickets.appendChild(card);
+
+    });
+
+    updateStatistics();
+}
+
+// 4. Add a new ticket
+ticketForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+   const newTicket = {
+    customer: customerName.value.trim(),
+    issue: issue.value.trim(),
+    status: "Open",
+    priority: "Medium"
+};
+    if (!newTicket.customer || !newTicket.issue) {
+        return;
+    }
+
+    tickets.push(newTicket);
+saveTickets();
+
+    ticketForm.reset();
+    saveTickets();
+displayTickets();
+});
+
+// 5. Search tickets
+searchInput.addEventListener("input", function() {
+    displayTickets();
+});
+priorityFilter.addEventListener("change", function() {
+    displayTickets();
+});
+
+// 6. Update dashboard statistics
+function updateStatistics() {
+
+    const total = tickets.length;
+
+    const open = tickets.filter(function(ticket) {
+        return ticket.status === "Open";
+    }).length;
+
+    const resolved = tickets.filter(function(ticket) {
+        return ticket.status === "Resolved";
+    }).length;
+
+    document.getElementById("totalCount").textContent = total;
+    document.getElementById("openCount").textContent = open;
+    document.getElementById("resolvedCount").textContent = resolved;
+}
+
+// 7. Initial display
+displayTickets();

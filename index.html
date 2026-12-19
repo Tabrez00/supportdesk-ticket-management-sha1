@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title> SupportDesk - Customer Support</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>My SupportDesk</h1>
+        <p>Customer Support Ticket Management</p>
+    </header>
+
+    <main>
+
+        <section>
+            <h2>Dashboard</h2>
+            <p>Manage customer support requests.</p>
+        </section>
+
+       
+<section>
+    <h2>Ticket Statistics</h2>
+
+    <div>
+        <h3 id="totalCount">0</h3>
+        <p>Total Tickets</p>
+    </div>
+
+    <div>
+        <h3 id="openCount">0</h3>
+        <p>Open Tickets</p>
+    </div>
+
+    <div>
+        <h3 id="resolvedCount">0</h3>
+        <p>Resolved Tickets</p>
+    </div>
+</section>
+
+<section>
+    <h2>Create a New Ticket</h2>
+
+    <form id="ticketForm">
+        <label for="customerName">Customer Name</label>
+        <input
+            type="text"
+            id="customerName"
+            placeholder="Enter customer name"
+            required
+        >
+
+        <label for="issue">Issue</label>
+        <input
+            type="text"
+            id="issue"
+            placeholder="Describe the issue"
+            required
+        >
+
+        <button type="submit">Create Ticket</button>
+    </form>
+</section>
+
+
+<section>
+    <h2>Recent Tickets</h2>
+
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="Search tickets..."
+    >
+
+    <div id="recentTickets"></div>
+<label for="priorityFilter">Filter by Priority:</label>
+
+<select id="priorityFilter">
+    <option value="All">All Priorities</option>
+    <option value="High">High</option>
+    <option value="Medium">Medium</option>
+    <option value="Low">Low</option>
+</select>
+</section>
+
+
+            </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

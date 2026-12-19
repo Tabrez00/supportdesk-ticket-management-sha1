@@ -1,0 +1,143 @@
+
+/* 1. Basic page styling */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    margin: 0;
+    padding: 0;
+    color: #333;
+}
+
+/* 2. Header styling */
+header {
+    background-color: #1e3a8a;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 30px;
+}
+
+header p {
+    margin-bottom: 0;
+}
+
+/* 3. Main content */
+main {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+section {
+    background-color: white;
+    padding: 20px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* 4. Section headings */
+h2 {
+    color: #1e3a8a;
+    margin-top: 0;
+}
+
+/* 5. Ticket statistics */
+section:nth-of-type(2) {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+section:nth-of-type(2) h2 {
+    width: 100%;
+}
+
+section:nth-of-type(2) div {
+    flex: 1;
+    min-width: 150px;
+    background-color: #eff6ff;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+section:nth-of-type(2) h3 {
+    font-size: 28px;
+    color: #2563eb;
+    margin: 5px;
+}
+
+/* 6. Ticket list */
+section p {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+/* Ticket creation form */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+input {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+button {
+    padding: 12px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background-color: #1e40af;
+}
+
+li {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+}
+
+.ticket-card {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 8px;
+}
+
+.ticket-card p {
+    font-weight: bold;
+}
+
+.ticket-card select {
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+.ticket-card select {
+    margin-right: 10px;
+    margin-top: 8px;
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+}
