@@ -27,3 +27,9 @@ Frontend prototype completed. Backend and database integration are planned.
 
 ## Learning Goals
 Practise JavaScript objects, arrays, DOM manipulation, events, filtering, and browser storage.
+
+## Learning Progress
+
+- Git initialized successfully
+- First commit created
+- Project uploaded to GitHub
