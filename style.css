@@ -141,3 +141,91 @@ li {
     border: 1px solid #ccc;
     cursor: pointer;
 }
+
+
+/*Individual ticket cards */
+body.dark-mode .ticket-card {
+    background-color: #2d3748;
+    color:#ffffff;
+    border-color: #475569
+    ;
+}
+
+/*Form Fields*/
+body.dark-mode input,
+body.dark-mode select {
+    background-color: #2d3748;
+    color: #ffffff;
+    border-color: #64748b;
+}
+
+/*Input placeholder*/
+body.dark-mode input::placeholder{
+    color: #cbd5e1;
+}
+
+/* DARK MODE */
+
+/* Main page */
+body.dark-mode {
+    background-color: #121212;
+    color: #f1f5f9;
+}
+
+/* Header */
+body.dark-mode header {
+    background-color: #222222;
+    color: #ffffff;
+}
+
+/* Dashboard sections */
+body.dark-mode section {
+    background-color: #1e1e1e;
+    color: #f1f5f9;
+}
+
+/* Section headings */
+body.dark-mode h2 {
+    color: #93c5fd;
+}
+
+/* Statistics cards */
+body.dark-mode section:nth-of-type(2) div {
+    background-color: #2d3748;
+    color: #ffffff;
+}
+
+/* Statistics numbers */
+body.dark-mode section:nth-of-type(2) h3 {
+    color: #93c5fd;
+}
+
+/* Paragraphs */
+body.dark-mode section p {
+    color: #e2e8f0;
+    border-color: #444444;
+}
+
+/* Ticket cards */
+body.dark-mode .ticket-card {
+    background-color: #2d3748;
+    color: #ffffff;
+    border-color: #475569;
+}
+
+body.dark-mode .ticket-card p {
+    color: #ffffff;
+}
+
+/* Input fields and dropdowns */
+body.dark-mode input,
+body.dark-mode select {
+    background-color: #2d3748;
+    color: #ffffff;
+    border-color: #64748b;
+}
+
+/* Input placeholder */
+body.dark-mode input::placeholder {
+    color: #cbd5e1;
+}

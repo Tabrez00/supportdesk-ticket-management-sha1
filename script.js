@@ -186,3 +186,10 @@ function updateStatistics() {
 
 // 7. Initial display
 displayTickets();
+
+//Dark Mode Functionality
+const darkModeButton = document.getElementById("darkModeButton");
+
+darkModeButton.addEventListener("click", function() {
+    document.body.classList.toggle("dark-mode");
+});
