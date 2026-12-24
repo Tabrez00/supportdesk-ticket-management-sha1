@@ -164,6 +164,23 @@ updateStatistics();
     });
         card.appendChild(editButton);
         
+    // Create Delete Button
+    const deleteButton = document.createElement("button");
+    deleteButton.textContent = "Delete";
+    
+    // Delete ticket When Clicked
+    deleteButton.addEventListener("click",function() {
+
+        const confirmDelete = confirm("Are you sure you want to delete this ?");
+
+        if (confirmDelete) {
+            tickets.splice(index,1);
+
+            saveTickets();
+            displayTickets();
+        }
+    });
+    card.appendChild(deleteButton)
         recentTickets.appendChild(card);  
 
     });
