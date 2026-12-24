@@ -141,3 +141,172 @@ li {
     border: 1px solid #ccc;
     cursor: pointer;
 }
+
+/* EDIT TICKET MODAL */
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100;
+    background-color: rgba(0, 0, 0, 0.6);
+    justify-content: center;
+    align-items: center;
+}
+
+/* Popup content */
+.modal-content{
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Popup heading */
+.modal-content h2 {
+    margin-bottom: 20px;
+    color: #1e293b;
+}
+
+/*Input labels */
+.modal-content label {
+    display: block;
+    margin-top: 12px;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+/* Popup inputs */
+.modal-content input{
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+/* Popup buttons */
+.modal-content button {
+    padding: 10px 16px;
+    margin-top: 12px;
+    margin-right: 8px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* Save button */
+#saveEditButton {
+    background-color: #2563eb;
+    color: white;
+}
+
+/*Cancel button */
+#cancelEditButton {
+    background-color: #e2e8f0;
+    color: #1e293b;
+}
+
+/* Button hover */
+#saveEditButton:hover {
+    background-color: #1d4ed8;
+}
+
+#cancelEditButton:hover {
+    background-color: #cbd5e1;
+}
+
+/* Dark mode support */
+body.dark-mode .modal-content {
+    background-color: #1e1e1e;
+    color: white;
+}
+
+body.dark-mode .modal-content h2{
+    color: #93c5fd;
+}
+
+body.dark-mode .modal-content input {
+    background-color: #2d3748;
+    color: white;
+    border-color: #64748b;
+}
+
+body.dark-mode section {
+    background-color: #1e1e1e;
+    color: white;
+}
+
+body.dark-mode h2{
+    color: #93c5fd;
+}
+
+body.dark-mode .ticket-card {
+    background-color: #2d3748;
+    color: white;
+    border-color: #475569;
+}
+
+body.dark-mode input,
+body.dark-mode select {
+    background-color: #2d3748;
+    color: white;
+    border-color: #64748b;
+}
+
+
+/* FULL PAGE DARK MODE */
+
+html{
+    min-height: 100%;
+    background-color: #121212;
+}
+
+body.dark-mode{
+    background-color: #121212;
+    color: #f1f5f9;
+    min-height: 100vh;
+}
+
+body.dark-mode main{
+     background-color: #121212;  
+}
+
+body.dark-mode header{
+    background-color: #111827;
+    color: white;
+}
+
+body.dark-mode section{
+    background-color: #1e293b;
+    color: #f1f5f9;
+}
+
+body.dark-mode section:nth-of-type(2) div{
+    background-color: #334155;
+}
+
+body.dark-mode section h3{
+    color: #93c5fd;
+}
+
+body.dark-mode .ticket-card{
+    background-color: #334155;
+    color: white;
+    border-color: #475569;
+}
+
+body.dark-mode .ticket-card p {
+    color: white;
+}
+
+body.dark-mode .modal-content {
+    background-color:#1e293b;
+    color: white;
+}

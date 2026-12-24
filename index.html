@@ -16,6 +16,8 @@
     <header>
         <h1>My SupportDesk</h1>
         <p>Customer Support Ticket Management</p>
+
+        <button id="darkModeButton">Dark Mode</button>
     </header>
 
     <main>
@@ -90,7 +92,26 @@
 </select>
 </section>
 
+<!--Edit Ticket Popup-->
+<div id="editModal" class="modal">
 
+    <div class="modal-content">
+
+        <h2>Edit Ticket</h2>
+
+        <label for="editCustomer">Customer Name</label>
+        <input type="text" id="editCustomer">
+        
+
+        <label for="editIssue">Issue Description</label>
+        <input type="text" id="editIssue">
+
+        <button id="saveEditButton">Save Changes</button>
+
+        <button id="cancelEditButton">Cancel</button>
+
+</div>
+    </div>
             </main>
 
     <script src="script.js"></script>
