@@ -59,6 +59,22 @@ const recentTickets = document.getElementById("recentTickets");
 const searchInput = document.getElementById("searchInput");
 const priorityFilter = document.getElementById("priorityFilter");
 
+// Edit Ticket Popup Elements
+const editModal = document.getElementById("editModal");
+const editCustomer = document.getElementById("editCustomer");
+const editIssue = document.getElementById("editIssue");
+const saveEditButton = document.getElementById("saveEditButton");
+const cancelEditButton = document.getElementById("cancelEditButton");
+
+// Dark ModeFunctionality
+const darkModeButton = document.getElementById("darkModeButton");
+
+darkModeButton.addEventListener("click", function() {
+    document.body.classList.toggle("dark-mode");
+});
+
+// Store the index of the ticket being edited
+let editingTicketIndex = null;
 // 3. Display all tickets
 function displayTickets() {
 
@@ -125,10 +141,30 @@ updateStatistics();
         });
 
        card.appendChild(details);
-card.appendChild(status);
-card.appendChild(priority);
+       card.appendChild(status);
+       card.appendChild(priority);
+      
+    
+    
 
-        recentTickets.appendChild(card);
+    //Create Edit Button
+    const editButton = document.createElement("button");
+    editButton.textContent ="Edit";
+
+    //Open popup when Edit is clicked 
+    editButton.addEventListener("click",function() {
+
+        editingTicketIndex = index;
+
+        editCustomer.value = ticket.customer;
+        editIssue.value = ticket.issue;
+
+        editModal.style.display = "flex";
+
+    });
+        card.appendChild(editButton);
+        
+        recentTickets.appendChild(card);  
 
     });
 
@@ -184,5 +220,40 @@ function updateStatistics() {
     document.getElementById("resolvedCount").textContent = resolved;
 }
 
+// Save Edited  Ticket
+saveEditButton.addEventListener("click",function() {
+
+    const updatedCustomer = editCustomer.value.trim();
+    const updatedIssue = editIssue.value.trim();
+
+    if(!updatedCustomer || !updatedIssue)  {
+        alert("Please fill in all fields.");
+        return;
+    }
+
+    if(editingTicketIndex === null) {
+        return;
+    } 
+
+    tickets[editingTicketIndex].customer = updatedCustomer;
+    tickets[editingTicketIndex].issue = updatedIssue;
+
+    saveTickets();
+
+    editModal.style.display = "none";
+
+    editingTicketIndex = null;
+
+    displayTickets();
+
+});
+
+// Cancel Editing 
+cancelEditButton.addEventListener("click", function () {
+
+    editModal.style.display = "none";
+
+    editingTicketIndex = null;
+});
 // 7. Initial display
 displayTickets();
