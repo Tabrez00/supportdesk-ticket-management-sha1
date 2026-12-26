@@ -3,7 +3,7 @@
 
 
 let tickets = JSON.parse(
-    localStorage.getItem("supportDeskTickets")
+    localStorage.getItem("supportDeskTickets") 
 ) || [
     {
         customer: "Rahul Kumar",
@@ -43,6 +43,17 @@ let tickets = JSON.parse(
     }
 ];
 
+// Give an ID to tickets that don't have one
+tickets.forEach(function(ticket,index){
+    if(!ticket.id || ticket.id === "undefined") {
+        ticket.id = "T-" + (Date.now() + index);
+
+    }
+});     
+
+// Save tickets with their new IDs
+saveTickets();
+
 // Save tickets in browser storage
 function saveTickets() {
     localStorage.setItem(
@@ -74,7 +85,7 @@ darkModeButton.addEventListener("click", function() {
 });
 
 // Store the index of the ticket being edited
-let editingTicketIndex = null;
+let editingTicketId = null;
 // 3. Display all tickets
 function displayTickets() {
 
@@ -98,6 +109,10 @@ function displayTickets() {
 
         const details = document.createElement("p");
         details.textContent = ticket.issue + " - " + ticket.customer;
+
+    // Display Ticket ID
+    const ticketId = document.createElement("p");
+    ticketId.textContent = "Ticket ID: " + ticket.id;
 
         const status = document.createElement("select");
 
@@ -128,18 +143,33 @@ priorities.forEach(function(item) {
 priority.value = ticket.priority;
 
 priority.addEventListener("change", function() {
-    tickets[index].priority = priority.value;
-saveTickets();
+    
+    const  ticketToUpdate = tickets.find(function(item) {
+        return item.id = ticket.id;
+    });
+    if (ticketToUpdate) {
+        ticketToUpdate.priority = priority.value;
+        saveTickets();
+    }
 });
 
 
-        // Update ticket status when dropdown changes
+    // Update ticket status when dropdown changes
         status.addEventListener("change", function() {
-            tickets[index].status = status.value;
-saveTickets();
-updateStatistics();
+            
+          const ticketToUpdate = tickets.find(function(item) {
+            return item.id === ticket.id;
+
+          });   
+
+          if (ticketToUpdate) {
+            ticketToUpdate.status = status.value;
+            saveTickets();
+            updateStatistics();
+          }
         });
 
+       card.appendChild(ticketId); 
        card.appendChild(details);
        card.appendChild(status);
        card.appendChild(priority);
@@ -154,7 +184,7 @@ updateStatistics();
     //Open popup when Edit is clicked 
     editButton.addEventListener("click",function() {
 
-        editingTicketIndex = index;
+        editingTicketId = ticket.id;
 
         editCustomer.value = ticket.customer;
         editIssue.value = ticket.issue;
@@ -174,7 +204,12 @@ updateStatistics();
         const confirmDelete = confirm("Are you sure you want to delete this ?");
 
         if (confirmDelete) {
-            tickets.splice(index,1);
+            
+            const ticketIdToDelete = ticket.id;
+
+            tickets = tickets.filter(function(item) {
+               return item.id !== ticketIdToDelete;    
+            });
 
             saveTickets();
             displayTickets();
@@ -194,6 +229,7 @@ ticketForm.addEventListener("submit", function(event) {
     event.preventDefault();
 
    const newTicket = {
+    id: "T-" + Date.now(),
     customer: customerName.value.trim(),
     issue: issue.value.trim(),
     status: "Open",
@@ -248,18 +284,26 @@ saveEditButton.addEventListener("click",function() {
         return;
     }
 
-    if(editingTicketIndex === null) {
+    if(editingTicketId === null) {
         return;
     } 
 
-    tickets[editingTicketIndex].customer = updatedCustomer;
-    tickets[editingTicketIndex].issue = updatedIssue;
+    const ticketToEdit = tickets.find(function(ticket) {
+        return ticket.id === editingTicketId;
+    });
+
+    if (!ticketToEdit) {
+        return;
+    }
+
+    ticketToEdit.customer = updatedCustomer;
+    ticketToEdit.issue = updatedIssue;
 
     saveTickets();
 
     editModal.style.display = "none";
 
-    editingTicketIndex = null;
+    editingTicketId = null;
 
     displayTickets();
 
@@ -270,7 +314,7 @@ cancelEditButton.addEventListener("click", function () {
 
     editModal.style.display = "none";
 
-    editingTicketIndex = null;
+    editingTicketId = null;
 });
 // 7. Initial display
 displayTickets();
