@@ -69,6 +69,7 @@ const issue = document.getElementById("issue");
 const recentTickets = document.getElementById("recentTickets");
 const searchInput = document.getElementById("searchInput");
 const priorityFilter = document.getElementById("priorityFilter");
+const statusFilter = document.getElementById("statusFilter");
 
 // Edit Ticket Popup Elements
 const editModal = document.getElementById("editModal");
@@ -93,6 +94,7 @@ function displayTickets() {
 
     const searchText = searchInput.value.toLowerCase();
     const selectedPriority = priorityFilter.value;
+    const selectedStatus = statusFilter.value;
 
     tickets.forEach(function(ticket, index) {
 
@@ -100,7 +102,8 @@ function displayTickets() {
 
        if (
     !ticketText.toLowerCase().includes(searchText) ||
-    (selectedPriority !== "All" && ticket.priority !== selectedPriority)
+    (selectedPriority !== "All" && ticket.priority !== selectedPriority) ||
+    (selectedStatus !== "All" && ticket.status !== selectedStatus)
 ) {
     return;
 }
@@ -252,6 +255,9 @@ searchInput.addEventListener("input", function() {
     displayTickets();
 });
 priorityFilter.addEventListener("change", function() {
+    displayTickets();
+});
+statusFilter.addEventListener("change",function() {
     displayTickets();
 });
 

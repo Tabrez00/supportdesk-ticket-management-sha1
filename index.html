@@ -75,13 +75,6 @@
 <section>
     <h2>Recent Tickets</h2>
 
-    <input
-        type="text"
-        id="searchInput"
-        placeholder="Search tickets..."
-    >
-
-    <div id="recentTickets"></div>
 <label for="priorityFilter">Filter by Priority:</label>
 
 <select id="priorityFilter">
@@ -90,6 +83,26 @@
     <option value="Medium">Medium</option>
     <option value="Low">Low</option>
 </select>
+<br><br>
+
+<label for="statusFilter">Filter by Status</label>
+
+<select id="statusFilter">
+    <option value="All">All Statuses</option>
+    <option value="Open">Open</option>
+    <option value="In Progress">In Progress</option>
+    <option value="Resolved">Resolved</option>
+</select>    
+
+<br><br>
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="Search tickets..."
+    >
+    
+    <div id="recentTickets"></div>
+
 </section>
 
 <!--Edit Ticket Popup-->
